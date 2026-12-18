@@ -1,0 +1,6 @@
+{
+  "name": "NGOPIIN ajaa",
+  "description": "Demo pemesanan kopi ala Gacoan dengan pilihan level intensitas kopi Lv. 0–8, keranjang belanja, pembayaran online, dan cetak struk otomatis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

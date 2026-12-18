@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-950: #002312;
+  --color-forest-900: #013b20;
+  --color-forest-800: #054d2b;
+  --color-forest-700: #0c6238;
+  --color-roast-900: #2b180d;
+  --color-roast-800: #3d2314;
+  --color-roast-600: #7d5324;
+  --color-roast-500: #a87539;
+  --color-roast-400: #c28e4f;
+  --color-cream-100: #f4f2ec;
+  --color-cream-200: #e8e3d9;
+
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-script: "Caveat", cursive;
+  --font-serif: "Playfair Display", "Times New Roman", Georgia, serif;
+  --color-sand-100: #f1e8d8;
+  --color-sand-200: #e6d8c0;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #013b20;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid #c28e4f;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle perforated edge for thermal receipt */
+.receipt-edge-top {
+  background-image: radial-gradient(circle at 8px 0, transparent 6px, #ffffff 6.5px);
+  background-size: 16px 10px;
+}
+
+.receipt-edge-bottom {
+  background-image: radial-gradient(circle at 8px 10px, transparent 6px, #ffffff 6.5px);
+  background-size: 16px 10px;
+}
+
+/* Print ONLY the 80mm thermal receipt */
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 4mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container,
+  .print-receipt-shell,
+  .print-receipt-scroll {
+    position: static !important;
+    inset: auto !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-receipt {
+    width: 72mm !important;
+    max-width: 72mm !important;
+    margin: 0 auto !important;
+    padding: 4mm 3mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .receipt-edge-top,
+  .receipt-edge-bottom {
+    display: none !important;
+  }
+}
+
+/* ---------- Landing hero animations ---------- */
+@keyframes bean-fall {
+  0% {
+    top: -8%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    top: 64%;
+    opacity: 0;
+  }
+}
+
+@keyframes bean-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bean-wake-left {
+  0%,
+  100% {
+    transform: rotate(-18deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-26deg) translateY(-6px);
+  }
+}
+
+@keyframes bean-wake-right {
+  0%,
+  100% {
+    transform: rotate(18deg) translateY(0);
+  }
+  50% {
+    transform: rotate(26deg) translateY(-6px);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--tilt, 0deg));
+  }
+}
+
+@keyframes slide-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bean-fall {
+  position: absolute;
+  animation: bean-fall var(--dur, 3.4s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.bean-spin {
+  animation: bean-spin var(--spin, 3s) linear infinite;
+}
+
+.bean-wake-left {
+  animation: bean-wake-left 3.2s ease-in-out infinite;
+  transform-origin: 85% 90%;
+}
+
+.bean-wake-right {
+  animation: bean-wake-right 3.2s ease-in-out infinite;
+  transform-origin: 15% 90%;
+}
+
+.float-soft {
+  animation: float-soft 4.5s ease-in-out infinite;
+}
+
+.slide-rise {
+  animation: slide-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.ring-spin {
+  animation: ring-spin 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bean-fall,
+  .bean-spin,
+  .bean-wake-left,
+  .bean-wake-right,
+  .float-soft,
+  .ring-spin {
+    animation: none !important;
+  }
+  .bean-fall {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
